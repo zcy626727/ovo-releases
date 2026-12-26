@@ -5,6 +5,10 @@ on:
     types: [published, edited, deleted]
   workflow_dispatch:
 
+concurrency:
+  group: notify-official-web
+  cancel-in-progress: true
+
 jobs:
   notify:
     runs-on: ubuntu-latest
